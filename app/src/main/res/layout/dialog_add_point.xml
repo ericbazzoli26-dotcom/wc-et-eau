@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Le point sera placé sous la croix de la carte." />
+
+        <RadioGroup
+            android:id="@+id/rgKind"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbToilets"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="🚻 Toilettes" />
+
+            <RadioButton
+                android:id="@+id/rbWater"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="💧 Point d’eau" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nom ou lieu (ex : toilettes de la mairie)"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLength="100" />
+
+        <EditText
+            android:id="@+id/etDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Précisions (horaires, accès, code…)"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="300"
+            android:minLines="2" />
+
+        <CheckBox
+            android:id="@+id/cbFee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Payant" />
+
+        <CheckBox
+            android:id="@+id/cbWheelchair"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Accessible aux personnes à mobilité réduite" />
+
+        <CheckBox
+            android:id="@+id/cbPotable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Eau potable"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

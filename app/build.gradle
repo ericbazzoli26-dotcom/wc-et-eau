@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Lit SUPABASE_URL / SUPABASE_KEY : d'abord les variables d'environnement, sinon supabase.properties
+def readCfg = { String key ->
+    def v = System.getenv(key)
+    if (v == null || v.trim().isEmpty()) {
+        def f = rootProject.file('supabase.properties')
+        if (f.exists()) {
+            def p = new Properties()
+            f.withInputStream { p.load(it) }
+            v = p.getProperty(key)
+        }
+    }
+    return (v == null ? "" : v).trim()
+}
+
+android {
+    namespace 'fr.wceau.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "fr.wceau.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "SUPABASE_URL", "\"" + readCfg('SUPABASE_URL') + "\""
+        buildConfigField "String", "SUPABASE_KEY", "\"" + readCfg('SUPABASE_KEY') + "\""
+    }
+
+    // Cle fixe : chaque nouvelle version s'installe PAR-DESSUS l'ancienne sans desinstaller.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    implementation 'org.osmdroid:osmdroid-android:6.1.18'
+}
